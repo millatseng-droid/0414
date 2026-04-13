@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>米菈姐姐｜頂尖美學 • 米菈微刺青 • 木嶼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6f0;
+    --warm-white: #fff9f2;
+    --blush: #e8c4b0;
+    --rose: #c9856a;
+    --deep-rose: #9e5c48;
+    --ink: #2a1f1a;
+    --soft-ink: #4a3830;
+    --sage: #8a9e8c;
+    --sage-light: #c4d4c6;
+    --gold: #c4a35a;
+    --gold-light: #e8d5a3;
+    --section-gap: 120px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 246, 240, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 163, 90, 0.2);
+    transition: all 0.4s;
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 4px;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--rose);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--soft-ink);
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-size: 13px !important;
+    letter-spacing: 2px;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--rose) !important; color: white !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 80px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--deep-rose);
+    font-weight: 500;
+    margin-bottom: 40px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--soft-ink);
+    margin: 28px 0 48px;
+    max-width: 420px;
+    animation: fadeUp 0.8s ease 0.3s both;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-sub strong {
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s;
+    border: 2px solid var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 133, 106, 0.3);
+  }
+
+  .btn-outline {
+    border: 2px solid var(--blush);
+    color: var(--soft-ink);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--blush);
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--rose);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--soft-ink);
+    margin-top: 6px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(232, 196, 176, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 30% 80%, rgba(196, 163, 90, 0.15) 0%, transparent 60%);
+  }
+
+  .hero-deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 163, 90, 0.3);
+  }
+
+  .hero-deco-circle:nth-child(2) {
+    width: 300px; height: 300px;
+    top: 15%; left: 15%;
+    animation: rotateSlow 30s linear infinite;
+  }
+
+  .hero-deco-circle:nth-child(3) {
+    width: 480px; height: 480px;
+    top: 5%; left: 5%;
+    border-color: rgba(201, 133, 106, 0.15);
+    animation: rotateSlow 45s linear infinite reverse;
+  }
+
+  .hero-deco-circle:nth-child(4) {
+    width: 200px; height: 200px;
+    top: 55%; left: 45%;
+    border-color: rgba(138, 158, 140, 0.3);
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  .hero-floating-cards {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-card {
+    position: absolute;
+    background: rgba(255, 249, 242, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(196, 163, 90, 0.3);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 20px 60px rgba(42, 31, 26, 0.08);
+  }
+
+  .hero-card:nth-child(1) {
+    top: 20%; left: 10%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-card:nth-child(2) {
+    top: 45%; right: 8%;
+    animation: float 8s ease-in-out infinite 1s;
+  }
+
+  .hero-card:nth-child(3) {
+    bottom: 20%; left: 20%;
+    animation: float 7s ease-in-out infinite 2s;
+  }
+
+  .hero-card-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .hero-card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+
+  .hero-card-desc {
+    font-size: 11px;
+    color: var(--soft-ink);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FEATURES ── */
+  #features {
+    padding: var(--section-gap) 80px;
+    position: relative;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .section-sub {
+    text-align: center;
+    font-size: 14px;
+    color: var(--soft-ink);
+    letter-spacing: 1px;
+    margin-bottom: 80px;
+    line-height: 2;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(232, 196, 176, 0.5);
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(42, 31, 26, 0.1);
+    border-color: var(--blush);
+  }
+
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(232, 196, 176, 0.4);
+    position: absolute;
+    top: 20px; right: 24px;
+    line-height: 1;
+  }
+
+  .feature-icon {
+    font-size: 36px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .feature-brand {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .feature-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--soft-ink);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: var(--section-gap) 80px;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 70% at 80% 50%, rgba(201, 133, 106, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(196, 163, 90, 0.08) 0%, transparent 50%);
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-deco {
+    position: relative;
+  }
+
+  .about-quote-box {
+    background: rgba(255, 249, 242, 0.05);
+    border: 1px solid rgba(196, 163, 90, 0.3);
+    border-radius: 24px;
+    padding: 48px;
+    position: relative;
+  }
+
+  .about-quote-box::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    color: rgba(196, 163, 90, 0.2);
+    position: absolute;
+    top: -20px; left: 24px;
+    line-height: 1;
+  }
+
+  .about-quote-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    color: rgba(255, 249, 242, 0.85);
+    line-height: 2;
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+
+  .about-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .timeline-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .timeline-text {
+    font-size: 13px;
+    color: rgba(255, 249, 242, 0.6);
+    letter-spacing: 1px;
+  }
+
+  .timeline-text strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .about-content {}
+
+  .about-section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .about-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+    line-height: 1.4;
+  }
+
+  .about-title span {
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.2em;
+  }
+
+  .about-paras {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-para {
+    font-size: 15px;
+    line-height: 2;
+    color: rgba(255, 249, 242, 0.7);
+    letter-spacing: 0.5px;
+  }
+
+  .about-para strong {
+    color: var(--blush);
+    font-weight: 500;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: var(--section-gap) 80px;
+    background: var(--warm-white);
+  }
+
+  .services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 0;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0;
+    border: 1px solid rgba(232, 196, 176, 0.5);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s;
+    background: white;
+  }
+
+  .service-row:hover {
+    box-shadow: 0 20px 60px rgba(42, 31, 26, 0.08);
+    transform: translateX(4px);
+  }
+
+  .service-row-left {
+    background: var(--ink);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .service-row-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 80%, rgba(201, 133, 106, 0.2), transparent 60%);
+  }
+
+  .service-row-left .icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-row-left .brand-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-row-left .s-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 2px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-row-right {
+    padding: 56px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .service-row-right h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--rose);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .service-row-right p {
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--soft-ink);
+    letter-spacing: 0.5px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .service-tag {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: var(--deep-rose);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: var(--section-gap) 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(232, 196, 176, 0.2) 0%, transparent 70%);
+  }
+
+  .contact-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-card {
+    background: white;
+    border: 1px solid rgba(232, 196, 176, 0.5);
+    border-radius: 32px;
+    padding: 72px;
+    margin-top: 60px;
+    box-shadow: 0 40px 100px rgba(42, 31, 26, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blush), var(--rose), var(--gold));
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 48px 0;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 32px;
+    background: var(--cream);
+    border-radius: 16px;
+    text-align: left;
+    transition: all 0.3s;
+  }
+
+  .contact-item:hover {
+    background: var(--gold-light);
+    transform: scale(1.02);
+  }
+
+  .contact-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .contact-value {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+
+  .contact-card .btn-primary {
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255, 249, 242, 0.5);
+    text-align: center;
+    padding: 48px 80px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 2.5;
+    position: relative;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 80px; right: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196, 163, 90, 0.4), transparent);
+  }
+
+  footer strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  footer .footer-brand {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  /* ── DIVIDER ── */
+  .ornament-divider {
+    text-align: center;
+    font-size: 20px;
+    color: var(--gold);
+    margin: 0 auto 80px;
+    letter-spacing: 12px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-16px); }
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+
+    #hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-bottom: 60px;
+    }
+
+    .hero-left { padding: 120px 32px 48px; }
+    .hero-right { display: none; }
+    .hero-stats { gap: 32px; }
+
+    #features, #about, #services, #contact { padding: 80px 24px; }
+
+    .features-grid { grid-template-columns: 1fr; }
+
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+
+    .service-row { grid-template-columns: 1fr; }
+    .service-row-right { padding: 32px; }
+
+    .contact-card { padding: 40px 24px; }
+
+    footer { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">米菈<span>姐姐</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">服務亮點</a></li>
+    <li><a href="#about">關於我</a></li>
+    <li><a href="#services">服務詳情</a></li>
+    <li><a href="#contact" class="nav-cta">立即預約</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">✨ 深耕美業 26 年</div>
+
+    <h1 class="hero-title">
+      把妳的專屬能量<br>
+      <em>刻畫成最美的日常</em>
+    </h1>
+
+    <p class="hero-sub">
+      米菈姐姐用<strong>專業與溫度</strong>，<br>
+      陪妳找回肌膚的透亮、指尖的健康，<br>
+      還有生命中的幸運數字。
+    </p>
+
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">探索美麗提案</a>
+      <a href="#contact" class="btn-outline">立即預約諮詢</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">26</div>
+        <div class="stat-label">年美業資歷</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">大專業品牌</div>
+      </div>
+      <div>
+        <div class="stat-num">8</div>
+        <div class="stat-label">年能量刺青</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-deco-circle"></div>
+    <div class="hero-deco-circle"></div>
+    <div class="hero-deco-circle"></div>
+
+    <div class="hero-floating-cards">
+      <div class="hero-card">
+        <div class="hero-card-icon">🖋️</div>
+        <div class="hero-card-title">米菈微刺青</div>
+        <div class="hero-card-desc">能量・幸運・守護</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">💅</div>
+        <div class="hero-card-title">頂尖美學</div>
+        <div class="hero-card-desc">問題指甲修護專家</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🌿</div>
+        <div class="hero-card-title">木嶼</div>
+        <div class="hero-card-desc">透亮肌膚煥新</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">✦ THREE SERVICES ✦</div>
+  <h2 class="section-title">三大核心服務</h2>
+  <p class="section-sub">
+    每一項服務，都是米菈姐姐 26 年功力的結晶<br>
+    為妳量身打造，從內到外的美麗蛻變
+  </p>
+  <div class="ornament-divider">· · ·</div>
+
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-num">01</div>
+      <span class="feature-icon">🖋️</span>
+      <div class="feature-brand">米菈微刺青</div>
+      <h3 class="feature-title">能量刺青<br>幸運如影隨形</h3>
+      <p class="feature-desc">
+        透過生日解析妳的專屬幸運數字，結合精緻美學，將守護的力量刻在身上。
+        讓幸運如影隨形，每天都被溫柔守護著。✨
+      </p>
+    </div>
+
+    <div class="feature-card fade-in" style="transition-delay:0.15s">
+      <div class="feature-num">02</div>
+      <span class="feature-icon">💅</span>
+      <div class="feature-brand">頂尖美學</div>
+      <h3 class="feature-title">問題指甲<br>重拾自信與健康</h3>
+      <p class="feature-desc">
+        26 年豐富經驗，專治各種指甲的疑難雜症。讓妳的雙手重拾自信與健康，
+        美得不再有負擔。💖
+      </p>
+    </div>
+
+    <div class="feature-card fade-in" style="transition-delay:0.3s">
+      <div class="feature-num">03</div>
+      <span class="feature-icon">🌿</span>
+      <div class="feature-brand">木嶼 Skin Care</div>
+      <h3 class="feature-title">皮膚管理<br>透亮潔淨煥新</h3>
+      <p class="feature-desc">
+        針對問題肌膚與斑點，使用專業儀器與產品帶動代謝，還原肌膚最初的潔淨與透亮感。
+        深層煥新，水光飽滿。🌙
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-deco fade-in">
+      <div class="about-quote-box">
+        <p class="about-quote-text">
+          我不只是幫妳變漂亮，<br>
+          更希望妳在這裡<br>
+          感受到被共鳴、<br>
+          被理解的溫暖。
+        </p>
+      </div>
+      <div class="about-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text"><strong>26年前</strong> 踏入美業，開始這條美麗的路</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">人生低潮中，遇見<strong>數字磁場</strong>的守護力量</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text"><strong>8年前</strong> 開始能量刺青旅程，分享守護</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">至今，陪伴無數女性<strong>找回自信與美麗</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content fade-in" style="transition-delay:0.2s">
+      <div class="about-section-label">✦ About Mira ✦</div>
+      <h2 class="about-title">
+        Hi 寶貝們！<br>
+        我是<span>米菈姐姐</span> 👋
+      </h2>
+      <div class="about-paras">
+        <p class="about-para">
+          我進入美業已經 <strong>26 年</strong>了，這條路上我見過無數的美麗，也經歷過人生的低谷。
+        </p>
+        <p class="about-para">
+          在最低潮的那段日子，我遇見了「<strong>數字磁場</strong>」，親身感受到能量帶給我的改變。
+          因為想把這份守護分享出去，我在 8 年前開始了能量刺青的旅程。
+        </p>
+        <p class="about-para">
+          我不只是幫妳變漂亮，更希望在這裡，妳能感受到<strong>被共鳴、被理解的溫暖</strong>。
+          無論是妳的皮膚、指甲，還是心靈的守護，米菈都在這裡陪著妳。💖
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES DETAIL -->
+<section id="services">
+  <div class="services-inner">
+    <div class="section-label">✦ SERVICE DETAILS ✦</div>
+    <h2 class="section-title">服務項目詳述</h2>
+    <p class="section-sub">每個細節都是對妳的用心</p>
+    <div class="ornament-divider">· · ·</div>
+
+    <div class="services-grid">
+
+      <div class="service-row fade-in">
+        <div class="service-row-left">
+          <div class="icon">🖋️</div>
+          <div class="brand-tag">米菈微刺青</div>
+          <div class="s-title">能量刺青</div>
+        </div>
+        <div class="service-row-right">
+          <h3>專屬幸運數字與符號</h3>
+          <p>
+            利用妳的生日算出專屬幸運數字，透過精細的線條將它變成身上的符號。
+            這不只是一個圖案，更是對自我的提醒與祈福。✨
+            <br><br>
+            我們也提供刺青教學，讓想創業的女孩擁有一技之長，開啟屬於自己的美麗事業。💪
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">生日數字解析</span>
+            <span class="service-tag">能量符號設計</span>
+            <span class="service-tag">刺青教學課程</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-row fade-in" style="transition-delay:0.15s">
+        <div class="service-row-left">
+          <div class="icon">💅</div>
+          <div class="brand-tag">頂尖美學</div>
+          <div class="s-title">問題指甲修護</div>
+        </div>
+        <div class="service-row-right">
+          <h3>資深指尖修護工程</h3>
+          <p>
+            專門處理各種指甲的疑難雜症。無論是受損、變形還是其他不適，
+            米菈姐姐憑藉 26 年的經驗，溫柔且專業地幫妳修復。💅
+            <br><br>
+            讓妳的雙手重拾自信，每個手勢都美得有底氣！
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">受損修復</span>
+            <span class="service-tag">健康養護</span>
+            <span class="service-tag">26年資歷</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-row fade-in" style="transition-delay:0.3s">
+        <div class="service-row-left">
+          <div class="icon">🌿</div>
+          <div class="brand-tag">木嶼</div>
+          <div class="s-title">皮膚管理</div>
+        </div>
+        <div class="service-row-right">
+          <h3>潔淨透亮的肌膚代謝</h3>
+          <p>
+            針對問題肌膚與斑點，使用專業儀器與產品，帶動肌膚自然代謝。🌿
+            <br><br>
+            深層清潔與極速水光保濕，讓妳的皮膚恢復原本的潔淨與透明感。
+            恢復最自然的好膚質，由內而外散發光芒！✨
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">斑點淡化</span>
+            <span class="service-tag">深層潔淨</span>
+            <span class="service-tag">水光保濕</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label fade-in">✦ CONTACT ✦</div>
+    <h2 class="section-title fade-in">來找米菈姐姐聊天吧 ✨</h2>
+    <p class="section-sub fade-in">有任何問題或是想預約諮詢，歡迎跟我聯絡喔！</p>
+
+    <div class="contact-card fade-in">
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value">@mira_beauty_tattoo</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">Line 官方帳號</div>
+            <div class="contact-value">@mirasister</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">店址位置</div>
+            <div class="contact-value">台灣｜詳細地點歡迎私訊詢問</div>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn-primary">立即預約諮詢 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">米菈姐姐</span>
+  <strong>頂尖美學</strong> &ensp;·&ensp; <strong>米菈微刺青</strong> &ensp;·&ensp; <strong>木嶼</strong>
+  <br>
+  深耕美業 26 年，用數字守護妳的美麗。
+  <br>
+  © 2026 米菈姐姐美學空間. All Rights Reserved.
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
